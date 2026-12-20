@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AA AI Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:white;font-family:Arial,sans-serif;padding:20px}
+header{text-align:center;padding:25px}
+h1{font-size:35px;color:#8da8ff}
+p{color:#aab5c8}
+.card{background:#17243a;padding:20px;border-radius:16px;margin:15px 0}
+input,select,textarea{width:100%;padding:13px;margin:10px 0;border-radius:9px;border:1px solid #35445e;background:#0b1220;color:white}
+button{width:100%;padding:14px;background:#7798ff;border:0;border-radius:9px;font-weight:bold;color:#071020}
+.skill{background:#1c2b43;padding:12px;border-radius:9px;margin:7px 0}
+#result{white-space:pre-wrap;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+<h1>AA AI STUDIO</h1>
+<p>All-in-One YouTube Automation</p>
+</header>
+
+<div class="card">
+<h2>Create Your Video</h2>
+<input id="topic" placeholder="Enter video topic">
+<select id="type">
+<option>YouTube Shorts</option>
+<option>Long Video</option>
+</select>
+<select id="lang">
+<option>Roman Urdu</option>
+<option>Urdu</option>
+<option>English</option>
+</select>
+<button onclick="createBrief()">Create Video Brief</button>
+<div id="result"></div>
+</div>
+
+<div class="card">
+<h2>11 AI Skills</h2>
+<div id="skills"></div>
+</div>
+
+<script>
+const names=[
+"Trend Research","Channel Strategy",
+"Video Idea Generator","Script Writer",
+"Storyboard Planner","Visual Creator",
+"Voiceover","Video Editor","YouTube SEO",
+"Upload Manager","Analytics & Growth"
+];
+
+document.getElementById("skills").innerHTML=
+names.map((n,i)=>`<div class="skill">${i+1}. ${n}</div>`).join("");
+
+function createBrief(){
+const topic=document.getElementById("topic").value.trim();
+if(!topic){alert("Enter a video topic");return;}
+document.getElementById("result").textContent=
+"VIDEO BRIEF\nTopic: "+topic+
+"\nFormat: "+document.getElementById("type").value+
+"\nLanguage: "+document.getElementById("lang").value+
+"\n\nNext: Research → Script → Storyboard → Video → SEO";
+}
+</script>
+</body>
+</html>
