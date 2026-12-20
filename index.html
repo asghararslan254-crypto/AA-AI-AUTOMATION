@@ -8,7 +8,13 @@
 <title>AA AI Studio</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:white;font-family:Arial,sans-serif;padding:20px}
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js");
+  });
+}
+</script>body{margin:0;background:#0b1220;color:white;font-family:Arial,sans-serif;padding:20px}
 header{text-align:center;padding:25px}
 h1{font-size:35px;color:#8da8ff}
 p{color:#aab5c8}
