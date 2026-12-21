@@ -4,107 +4,220 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>AA AI Studio</title>
+
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b1220">
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:white;font-family:Arial,sans-serif;padding:20px}
-header{text-align:center;padding:25px}
-h1{font-size:35px;color:#8da8ff}
-p{color:#aab5c8}
-.card{background:#17243a;padding:20px;border-radius:16px;margin:15px 0}
-input,select{width:100%;padding:13px;margin:10px 0;border-radius:9px;border:1px solid #35445e;background:#0b1220;color:white}
-button{width:100%;padding:14px;background:#7798ff;border:0;border-radius:9px;font-weight:bold;color:#071020}
-.skill{background:#1c2b43;padding:12px;border-radius:9px;margin:7px 0}
-#result{white-space:pre-wrap;line-height:1.6}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0b1220;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  padding: 25px;
+}
+
+h1 {
+  font-size: 35px;
+  color: #8da8ff;
+}
+
+p {
+  color: #aab5c8;
+}
+
+.card {
+  background: #17243a;
+  padding: 20px;
+  border-radius: 16px;
+  margin: 15px 0;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  border-radius: 9px;
+  border: 1px solid #35445e;
+  background: #0b1220;
+  color: white;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  background: #7798ff;
+  border: 0;
+  border-radius: 9px;
+  font-weight: bold;
+  color: #071020;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+.skill {
+  background: #1c2b43;
+  padding: 12px;
+  border-radius: 9px;
+  margin: 7px 0;
+}
+
+#result {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  margin-top: 15px;
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>AA AI STUDIO</h1>
-<p>All-in-One YouTube Automation</p>
+  <h1>AA AI STUDIO</h1>
+  <p>All-in-One YouTube Automation</p>
 </header>
 
 <div class="card">
-<h2>Create Your Video</h2>
-<input id="topic" placeholder="Enter video topic">
-<select id="type">
-<option>YouTube Shorts</option>
-<option>Long Video</option>
-</select>
-<select id="lang">
-  <select id="platform">
-  <option value="Mobile">Mobile</option>
-  <option value="PC">PC</option>
-  <option value="Both">Both</option>
+
+  <h2>Create Your Video</h2>
+
+  <input
+    id="topic"
+    placeholder="Enter video topic"
+  >
+
+  <label>Video Type</label>
+  <select id="type">
+    <option>YouTube Shorts</option>
+    <option>Long Video</option>
   </select>
-<option>Roman Urdu</option>
-<option>Urdu</option>
-<option>English</option>
-</select>
-<button id="createButton" onclick="createBrief()">Create Video Brief</button>
-<div id="result"></div>
+
+  <label>Language</label>
+  <select id="lang">
+    <option>Roman Urdu</option>
+    <option>Urdu</option>
+    <option>English</option>
+  </select>
+
+  <label>Platform</label>
+  <select id="platform">
+    <option value="Mobile">Mobile</option>
+    <option value="PC">PC</option>
+    <option value="Both">Both</option>
+  </select>
+
+  <button
+    id="createButton"
+    onclick="createBrief()"
+  >
+    Create Video Brief
+  </button>
+
+  <div id="result"></div>
+
 </div>
 
 <div class="card">
-<h2>11 AI Skills</h2>
-<div id="skills"></div>
+  <h2>11 AI Skills</h2>
+  <div id="skills"></div>
 </div>
 
 <script>
-const names=[
-"Trend Research","Channel Strategy",
-"Video Idea Generator","Script Writer",
-"Storyboard Planner","Visual Creator",
-"Voiceover","Video Editor","YouTube SEO",
-"Upload Manager","Analytics & Growth"
+
+const names = [
+  "Trend Research",
+  "Channel Strategy",
+  "Video Idea Generator",
+  "Script Writer",
+  "Storyboard Planner",
+  "Visual Creator",
+  "Voiceover",
+  "Video Editor",
+  "YouTube SEO",
+  "Upload Manager",
+  "Analytics & Growth"
 ];
 
-document.getElementById("skills").innerHTML=
-names.map((n,i)=>`<div class="skill">${i+1}. ${n}</div>`).join("");
+document.getElementById("skills").innerHTML =
+  names.map((n, i) =>
+    `<div class="skill">${i + 1}. ${n}</div>`
+  ).join("");
 
 async function createBrief() {
-  const topic=document.getElementById("topic").value.trim();
-  const type=document.getElementById("type").value;
-  const lang=document.getElementById("lang").value;
-  const platform=document.getElementById("platform").value;
-  const result=document.getElementById("result");
-  const button=document.getElementById("createButton");
 
-  if(!topic){
+  const topic = document.getElementById("topic").value.trim();
+  const type = document.getElementById("type").value;
+  const lang = document.getElementById("lang").value;
+  const platform = document.getElementById("platform").value;
+
+  const result = document.getElementById("result");
+  const button = document.getElementById("createButton");
+
+  if (!topic) {
     alert("Enter a video topic");
     return;
   }
 
-  button.disabled=true;
-  result.textContent="AA AI is generating...";
+  button.disabled = true;
+  result.textContent = "AA AI is generating...";
 
-  try{
-    const response=await fetch("/api/generate",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({topic,type,lang,platform})
-        });
+  try {
 
-    const data=await response.json();
-    if(!response.ok) throw new Error(data.error || "AI request failed");
+    const response = await fetch("/api/generate", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        topic,
+        type,
+        lang,
+        platform
+      })
+    });
 
-    result.textContent=data.result;
-  }catch(error){
-    result.textContent="Error: "+error.message;
-  }finally{
-    button.disabled=false;
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "AI request failed");
+    }
+
+    result.textContent = data.result;
+
+  } catch (error) {
+
+    result.textContent = "Error: " + error.message;
+
+  } finally {
+
+    button.disabled = false;
+
   }
 }
+
 </script>
 
 <script>
-if("serviceWorker" in navigator){
-  window.addEventListener("load",()=>{
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js");
   });
 }
 </script>
+
 </body>
 </html>
