@@ -34,6 +34,11 @@ button{width:100%;padding:14px;background:#7798ff;border:0;border-radius:9px;fon
 <option>Long Video</option>
 </select>
 <select id="lang">
+  <select id="platform">
+  <option value="Mobile">Mobile</option>
+  <option value="PC">PC</option>
+  <option value="Both">Both</option>
+  </select>
 <option>Roman Urdu</option>
 <option>Urdu</option>
 <option>English</option>
@@ -63,6 +68,7 @@ async function createBrief() {
   const topic=document.getElementById("topic").value.trim();
   const type=document.getElementById("type").value;
   const lang=document.getElementById("lang").value;
+  const platform=document.getElementById("platform").value;
   const result=document.getElementById("result");
   const button=document.getElementById("createButton");
 
