@@ -64,7 +64,7 @@ const names=[
 document.getElementById("skills").innerHTML=
 names.map((n,i)=>`<div class="skill">${i+1}. ${n}</div>`).join("");
 
-function createBrief(){
+
 async function createBrief() {
   const topic = document.getElementById("topic").value.trim();
   const type = document.getElementById("type").value;
@@ -95,7 +95,6 @@ async function createBrief() {
   } catch (error) {
     result.textContent = "Error: " + error.message;
   }
-}
 }
 </script>
 </body>
