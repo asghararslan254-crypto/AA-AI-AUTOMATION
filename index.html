@@ -219,5 +219,113 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 
+<section class="tool-card">
+  <h2>🎨 AI Thumbnail Generator</h2>
+  <p>Create a YouTube thumbnail idea with AI.</p>
+
+  <input
+    id="thumbnailTopic"
+    type="text"
+    placeholder="Enter video topic"
+  >
+
+  <button onclick="generateThumbnail()">
+    Generate Thumbnail Idea
+  </button>
+
+  <div id="thumbnailResult"></div>
+</section>
+
+<script>
+async function generateThumbnail() {
+  const topic = document.getElementById("thumbnailTopic").value.trim();
+  const result = document.getElementById("thumbnailResult");
+
+  if (!topic) {
+    result.textContent = "Please enter a video topic.";
+    return;
+  }
+
+  result.textContent = "Generating...";
+
+  try {
+    const response = await fetch("/api/generate", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        topic: "Create a YouTube thumbnail design concept for: " + topic,
+        type: "Thumbnail",
+        lang: "English",
+        platform: "Both"
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) throw new Error(data.error || "Generation failed");
+
+    result.textContent = data.result || "No result received.";
+  } catch (error) {
+    result.textContent = "Error: " + error.message;
+  }
+}
+</script>
+</body>
+</html>
+
+<section class="tool-card">
+  <h2>🎵 Sounds & Music Generator</h2>
+  <p>Get music and sound effect suggestions for your video.</p>
+
+  <input
+    id="soundTopic"
+    type="text"
+    placeholder="Enter video topic"
+  >
+
+  <button onclick="generateSounds()">
+    Generate Sounds & Music
+  </button>
+
+  <div id="soundResult"></div>
+</section>
+
+<script>
+async function generateSounds() {
+  const topic = document.getElementById("soundTopic").value.trim();
+  const result = document.getElementById("soundResult");
+
+  if (!topic) {
+    result.textContent = "Please enter a video topic.";
+    return;
+  }
+
+  result.textContent = "Generating...";
+
+  try {
+    const response = await fetch("/api/generate", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        topic: "Suggest background music and sound effects for this video: " + topic +
+          ". Give scene-wise sound effects, music mood, timing and copyright-safe sourcing guidance. Do not claim to create or insert audio.",
+        type: "Sounds & Music",
+        lang: "English",
+        platform: "Both"
+      })
+    });
+
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Generation failed");
+
+    result.textContent = data.result || "No result received.";
+  } catch (error) {
+    result.textContent = "Error: " + error.message;
+  }
+}
+</script>
+</body>
+</html>
+
 </body>
 </html>
