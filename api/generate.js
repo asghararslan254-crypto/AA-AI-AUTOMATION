@@ -1,50 +1,52 @@
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
-    return res.status(405).json({
-      error: "Only POST requests allowed"
-    });
-  }
-
-  const { topic, type, lang } = req.body || {};
-
-  if (!topic || topic.length > 300) {
-    return res.status(400).json({
-      error: "Valid topic required"
-    });
-  }
-
-  const apiKey = process.env.OPENROUTER_API_KEY;
-
-  if (!apiKey) {
-    return res.status(500).json({
-      error: "API key not configured"
-    });
+    return res.status(405).json({ error: "Method not allowed" });
   }
 
   try {
+    const { topic, type, lang, platform } = req.body || {};
+
+    if (!topic) {
+      return res.status(400).json({ error: "Topic is required" });
+    }
+
+    const prompt = `
+You are AA AI YouTube Automation.
+
+Create a complete YouTube video package.
+
+Topic: ${topic}
+Video type: ${type || "Short"}
+Language: ${lang || "Roman Urdu"}
+Platform: ${platform || "Mobile"}
+
+Rules:
+1. Make an engaging title and hook.
+2. Write a complete voiceover script.
+3. Divide the video into scenes.
+4. Suggest visuals for every scene.
+5. Add captions and sound suggestions.
+6. Add relevant hashtags and SEO keywords.
+7. Keep platform instructions accurate.
+8. If Mobile, do not suggest PC-only controls.
+9. Make the content original and suitable for YouTube.
+
+Return everything in clear sections.
+`;
+
     const response = await fetch(
       "https://openrouter.ai/api/v1/chat/completions",
       {
         method: "POST",
         headers: {
-          "Authorization": `Bearer ${apiKey}`,
+          "Authorization": `Bearer ${process.env.OPENROUTER_API_KEY}`,
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
           model: "openrouter/free",
           messages: [
-            {
-              role: "system",
-              content: "You are AA AI, a YouTube content assistant. Create original, useful video content."
-            },
-            {
-              role: "user",
-              content: `Create a YouTube video script and ideas.
-Topic: ${topic}
-Format: ${type || "YouTube Shorts"}
-Language: ${lang || "Roman Urdu"}
-Include title, hook, script, scene ideas and hashtags.`
-            }
+            { role: "user", content: prompt }
           ]
         })
       }
@@ -53,18 +55,18 @@ Include title, hook, script, scene ideas and hashtags.`
     const data = await response.json();
 
     if (!response.ok) {
-      return res.status(502).json({
-        error: "AI service error. Try again."
+      return res.status(response.status).json({
+        error: data.error?.message || "AI request failed"
       });
     }
 
     return res.status(200).json({
-      result: data.choices?.[0]?.message?.content || "No result generated."
+      result: data.choices?.[0]?.message?.content || "No response generated"
     });
 
   } catch (error) {
     return res.status(500).json({
-      error: "Connection failed. Try again."
+      error: "Server error. Please try again."
     });
   }
 }
