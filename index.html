@@ -1,25 +1,20 @@
 
 <!DOCTYPE html>
 <html lang="en">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0b1220"><head>
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AA AI Studio</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1220">
 <style>
 *{box-sizing:border-box}
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js");
-  });
-}
-</script>body{margin:0;background:#0b1220;color:white;font-family:Arial,sans-serif;padding:20px}
+body{margin:0;background:#0b1220;color:white;font-family:Arial,sans-serif;padding:20px}
 header{text-align:center;padding:25px}
 h1{font-size:35px;color:#8da8ff}
 p{color:#aab5c8}
 .card{background:#17243a;padding:20px;border-radius:16px;margin:15px 0}
-input,select,textarea{width:100%;padding:13px;margin:10px 0;border-radius:9px;border:1px solid #35445e;background:#0b1220;color:white}
+input,select{width:100%;padding:13px;margin:10px 0;border-radius:9px;border:1px solid #35445e;background:#0b1220;color:white}
 button{width:100%;padding:14px;background:#7798ff;border:0;border-radius:9px;font-weight:bold;color:#071020}
 .skill{background:#1c2b43;padding:12px;border-radius:9px;margin:7px 0}
 #result{white-space:pre-wrap;line-height:1.6}
@@ -43,7 +38,7 @@ button{width:100%;padding:14px;background:#7798ff;border:0;border-radius:9px;fon
 <option>Urdu</option>
 <option>English</option>
 </select>
-<button onclick="createBrief()">Create Video Brief</button>
+<button id="createButton" onclick="createBrief()">Create Video Brief</button>
 <div id="result"></div>
 </div>
 
@@ -64,38 +59,46 @@ const names=[
 document.getElementById("skills").innerHTML=
 names.map((n,i)=>`<div class="skill">${i+1}. ${n}</div>`).join("");
 
-
 async function createBrief() {
-  const topic = document.getElementById("topic").value.trim();
-  const type = document.getElementById("type").value;
-  const lang = document.getElementById("lang").value;
-  const result = document.getElementById("result");
+  const topic=document.getElementById("topic").value.trim();
+  const type=document.getElementById("type").value;
+  const lang=document.getElementById("lang").value;
+  const result=document.getElementById("result");
+  const button=document.getElementById("createButton");
 
-  if (!topic) {
+  if(!topic){
     alert("Enter a video topic");
     return;
   }
 
-  result.textContent = "AA AI is generating...";
+  button.disabled=true;
+  result.textContent="AA AI is generating...";
 
-  try {
-    const response = await fetch("/api/generate", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ topic, type, lang })
+  try{
+    const response=await fetch("/api/generate",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({topic,type,lang})
     });
 
-    const data = await response.json();
+    const data=await response.json();
+    if(!response.ok) throw new Error(data.error || "AI request failed");
 
-    if (!response.ok) throw new Error(data.error);
-
-    result.textContent = data.result;
-  } catch (error) {
-    result.textContent = "Error: " + error.message;
+    result.textContent=data.result;
+  }catch(error){
+    result.textContent="Error: "+error.message;
+  }finally{
+    button.disabled=false;
   }
+}
+</script>
 
+<script>
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("./sw.js");
+  });
+}
 </script>
 </body>
 </html>
