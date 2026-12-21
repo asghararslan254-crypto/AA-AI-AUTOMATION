@@ -65,13 +65,37 @@ document.getElementById("skills").innerHTML=
 names.map((n,i)=>`<div class="skill">${i+1}. ${n}</div>`).join("");
 
 function createBrief(){
-const topic=document.getElementById("topic").value.trim();
-if(!topic){alert("Enter a video topic");return;}
-document.getElementById("result").textContent=
-"VIDEO BRIEF\nTopic: "+topic+
-"\nFormat: "+document.getElementById("type").value+
-"\nLanguage: "+document.getElementById("lang").value+
-"\n\nNext: Research → Script → Storyboard → Video → SEO";
+async function createBrief() {
+  const topic = document.getElementById("topic").value.trim();
+  const type = document.getElementById("type").value;
+  const lang = document.getElementById("lang").value;
+  const result = document.getElementById("result");
+
+  if (!topic) {
+    alert("Enter a video topic");
+    return;
+  }
+
+  result.textContent = "AA AI is generating...";
+
+  try {
+    const response = await fetch("/api/generate", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ topic, type, lang })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) throw new Error(data.error);
+
+    result.textContent = data.result;
+  } catch (error) {
+    result.textContent = "Error: " + error.message;
+  }
+}
 }
 </script>
 </body>
